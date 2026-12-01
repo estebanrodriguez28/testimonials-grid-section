@@ -1,21 +1,72 @@
+@use "../abstracts" as *;
 .card {
   display: flex;
   flex-direction: column;
   border-radius: 10px;
   gap: 20px;
-  padding: 2rem;
-  background-color: gray;
+  padding: 2rem 3rem 2rem 2rem;
+  box-shadow: 16px 6px 25px -5px $grey-200;
+  &--purple {
+    background-color: $purple-500;
+  }
+
+  &--grey {
+    background-color: $grey-500;
+  }
+
+  &--white {
+    background-color: $white;
+  }
+
+  &--dark-blue {
+    background-color: $dark-blue;
+  }
+
+  &--white-text {
+    color: $white;
+  }
+
+  &--dark-blue-text {
+    color: $dark-blue;
+  }
+
+  &--grey-text {
+    color: $grey-200;
+  }
+
+  &--dark-grey-text {
+    color: $grey-500;
+  }
+
+  &__graduate-name,
+  &__graduate-verification,
+  &__text {
+    font-weight: 500;
+  }
+
+  &__text {
+    &--bold {
+      font-weight: 600;
+      font-size: 1.25rem;
+      line-height: 1.2;
+    }
+    &--padding {
+      padding-right: 20px;
+    }
+    &--fade {
+      opacity: 0.8;
+    }
+  }
 
   &__header {
     display: grid;
-    gap: 5px;
+
     grid-template-columns: auto 1fr;
-    grid-auto-rows: minmax(20px, auto);
     grid-template-areas:
       "image name"
-      "image verification";
-    align-items: end;
-    column-gap: 10px;
+      "image verify";
+
+    column-gap: 15px;
   }
 
   &__graduate-picture {
@@ -25,11 +76,40 @@
   }
   &__graduate-name {
     grid-area: name;
-    font-size: 1rem;
+    font-size: inherit;
+    //move the persons name closer to text below
+    align-self: end;
   }
   &__graduate-verification {
-    grid-area: verification;
-    font-size: 0.8rem;
-    align-self: start;
+    grid-area: verify;
+    font-size: 0.688rem;
+  }
+}
+
+@media screen and (min-width: $large-desktop-breakpoint) {
+  .card {
+    &--daniel {
+      grid-area: daniel;
+    }
+
+    &--jonathan {
+      grid-area: jonathan;
+    }
+
+    &--kira {
+      grid-area: kira;
+    }
+
+    &--jeanette {
+      grid-area: jeanette;
+    }
+    &--patrick {
+      grid-area: patrick;
+    }
+    &--quote-img {
+      background-image: url("/images/bg-pattern-quotation.svg");
+      background-repeat: no-repeat;
+      background-position: 85% 5%;
+    }
   }
 }

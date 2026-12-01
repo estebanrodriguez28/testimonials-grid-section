@@ -10,28 +10,41 @@
       sizes="32x32"
       href="./images/favicon-32x32.png"
     />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600&display=swap"
+      rel="stylesheet"
+    />
 
     <title>Frontend Mentor | Testimonials Grid Section</title>
   </head>
   <body>
     <main>
+      <h1 class="sr-only">
+        Grid of cards with reviews for a programming bootcamp
+      </h1>
       <div class="card-grid">
-        <article class="card">
+        <article
+          class="card card--daniel card--purple card--white-text card--quote-img"
+        >
           <header class="card__header">
             <img
               src="images/image-daniel.jpg"
               alt=""
               class="card__graduate-picture"
             />
-            <h1 class="card__graduate-name">Daniel Clifford</h1>
-            <h2 class="card__graduate-verification">Verified Graduate</h2>
+            <h2 class="card__graduate-name">Daniel Clifford</h2>
+            <p class="card__graduate-verification card__text--fade">
+              Verified Graduate
+            </p>
           </header>
           <p class="card__text--bold">
             I received a job offer mid-course, and the subjects I learned were
             current, if not more so, in the company I joined. I honestly feel I
             got every penny’s worth.
           </p>
-          <p class="card__text">
+          <p class="card__text card__text--fade">
             “I was an EMT for many years before I joined the bootcamp. I’ve been
             looking to make a transition and have heard some people who had an
             amazing experience here. I signed up for the free intro course and
@@ -41,59 +54,65 @@
             as a Software Engineer at a VR startup. ”
           </p>
         </article>
-        <article class="card">
+        <article class="card card--jonathan card--grey card--white-text">
           <header class="card__header">
             <img
               src="images/image-jonathan.jpg"
               alt=""
               class="card__graduate-picture"
             />
-            <h1 class="card__graduate-name">Jonathan Walters</h1>
-            <h2 class="card__graduate-verification">Verified Graduate</h2>
+            <h2 class="card__graduate-name">Jonathan Walters</h2>
+            <p class="card__graduate-verification card__text--fade">
+              Verified Graduate
+            </p>
           </header>
           <p class="card__text--bold">
             The team was very supportive and kept me motivated
           </p>
-          <p class="card__text">
+          <p class="card__text card__text--fade">
             “ I started as a total newbie with virtually no coding skills. I now
             work as a mobile engineer for a big company. This was one of the
             best investments I’ve made in myself. ”
           </p>
         </article>
-        <article class="card">
+        <article class="card card--jeanette card--white card--dark-grey-text">
           <header class="card__header">
             <img
               src="images/image-jeanette.jpg"
               alt=""
               class="card__graduate-picture"
             />
-            <h1 class="card__graduate-name">Jeanette Harmon</h1>
-            <h2 class="card__graduate-verification">Verified Graduate</h2>
+            <h2 class="card__graduate-name">Jeanette Harmon</h2>
+            <p class="card__graduate-verification card__text--fade">
+              Verified Graduate
+            </p>
           </header>
           <p class="card__text--bold">
             An overall wonderful and rewarding experience
           </p>
-          <p class="card__text">
-            “ Thank you for the wonderful experience! I now have a job I really
-            enjoy, and make a good living while doing something I love. ”
+          <p class="card__text card__text--fade">
+            “Thank you for the wonderful experience! I now have a job I really
+            enjoy, and make a good living while doing something I love.”
           </p>
         </article>
-        <article class="card">
+        <article class="card card--patrick card--dark-blue card--grey-text">
           <header class="card__header">
             <img
               src="images/image-patrick.jpg"
               alt=""
               class="card__graduate-picture"
             />
-            <h1 class="card__graduate-name">Patrick Abrams</h1>
-            <h2 class="card__graduate-verification">Verified Graduate</h2>
+            <h2 class="card__graduate-name">Patrick Abrams</h2>
+            <p class="card__graduate-verification card__text--fade">
+              Verified Graduate
+            </p>
           </header>
           <p class="card__text--bold">
             Awesome teaching support from TAs who did the bootcamp themselves.
             Getting guidance from them and learning from their experiences was
             easy.
           </p>
-          <p class="card__text">
+          <p class="card__text card__text--fade">
             “ The staff seem genuinely concerned about my progress which I find
             really refreshing. The program gave me the confidence necessary to
             be able to go out in the world and present myself as a capable
@@ -102,20 +121,22 @@
             and amazing people. ”
           </p>
         </article>
-        <article class="card">
+        <article class="card card--kira card--white card--dark-grey-text">
           <header class="card__header">
             <img
               src="images/image-kira.jpg"
               alt=""
               class="card__graduate-picture"
             />
-            <h1 class="card__graduate-name">Kira Whittle</h1>
-            <h2 class="card__graduate-verification">Verified Graduate</h2>
+            <h2 class="card__graduate-name">Kira Whittle</h2>
+            <p class="card__graduate-verification card__text--fade">
+              Verified Graduate
+            </p>
           </header>
-          <p class="card__text--bold">
+          <p class="card__text--bold card__text--padding">
             Such a life-changing experience. Highly recommended!
           </p>
-          <p class="card__text">
+          <p class="card__text card__text--fade">
             “ Before joining the bootcamp, I’ve never written a line of code. I
             needed some structure from professionals who can help me learn
             programming step by step. I was encouraged to enroll by a former
@@ -135,8 +156,18 @@
 
     <footer class="attribution">
       Challenge by
-      <a href="https://www.frontendmentor.io?ref=challenge">Frontend Mentor</a>.
-      Coded by <a href="#">Your Name Here</a>.
+      <a
+        target="_blank"
+        rel="noopener noreferrer"
+        href="https://www.frontendmentor.io?ref=challenge"
+        >Frontend Mentor</a
+      >. Coded by
+      <a
+        target="_blank"
+        rel="noopener noreferrer"
+        href="https://www.frontendmentor.io/profile/estebanrodriguez28"
+        >Esteban Rodriguez</a
+      >.
     </footer>
   </body>
 </html>

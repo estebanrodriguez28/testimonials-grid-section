@@ -9,31 +9,95 @@ img {
 }
 
 body {
-  padding: 4rem 2.5rem;
+  padding: 4rem 1.5rem;
+  background-color: hsl(214, 17%, 92%);
+  font-size: 0.813rem;
+  line-height: 1.5;
+}
+
+body {
+  font-family: "Barlow Semi Condensed", sans-serif;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
 }
 
 .card-grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 40px;
+  gap: 30px;
+  max-width: 40rem;
+  margin: 0 auto;
 }
 
+@media screen and (min-width: 1200px) {
+  .card-grid {
+    margin-top: 5rem;
+    padding: 0 2rem;
+    max-width: 80rem;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-areas: "daniel daniel jonathan kira" "jeanette patrick patrick kira";
+  }
+}
 .card {
   display: flex;
   flex-direction: column;
   border-radius: 10px;
   gap: 20px;
-  padding: 2rem;
-  background-color: gray;
+  padding: 2rem 3rem 2rem 2rem;
+  box-shadow: 16px 6px 25px -5px hsl(0, 0%, 81%);
+}
+.card--purple {
+  background-color: hsl(263, 55%, 52%);
+}
+.card--grey {
+  background-color: hsl(217, 19%, 35%);
+}
+.card--white {
+  background-color: hsl(0, 0%, 100%);
+}
+.card--dark-blue {
+  background-color: hsl(219, 29%, 14%);
+}
+.card--white-text {
+  color: hsl(0, 0%, 100%);
+}
+.card--dark-blue-text {
+  color: hsl(219, 29%, 14%);
+}
+.card--grey-text {
+  color: hsl(0, 0%, 81%);
+}
+.card--dark-grey-text {
+  color: hsl(217, 19%, 35%);
+}
+.card__graduate-name, .card__graduate-verification, .card__text {
+  font-weight: 500;
+}
+.card__text--bold {
+  font-weight: 600;
+  font-size: 1.25rem;
+  line-height: 1.2;
+}
+.card__text--padding {
+  padding-right: 20px;
+}
+.card__text--fade {
+  opacity: 0.8;
 }
 .card__header {
   display: grid;
-  gap: 5px;
   grid-template-columns: auto 1fr;
-  grid-auto-rows: minmax(20px, auto);
-  grid-template-areas: "image name" "image verification";
-  align-items: end;
-  column-gap: 10px;
+  grid-template-areas: "image name" "image verify";
+  column-gap: 15px;
 }
 .card__graduate-picture {
   grid-area: image;
@@ -42,12 +106,39 @@ body {
 }
 .card__graduate-name {
   grid-area: name;
-  font-size: 1rem;
+  font-size: inherit;
+  align-self: end;
 }
 .card__graduate-verification {
-  grid-area: verification;
-  font-size: 0.8rem;
-  align-self: start;
+  grid-area: verify;
+  font-size: 0.688rem;
+}
+
+@media screen and (min-width: 1200px) {
+  .card--daniel {
+    grid-area: daniel;
+  }
+  .card--jonathan {
+    grid-area: jonathan;
+  }
+  .card--kira {
+    grid-area: kira;
+  }
+  .card--jeanette {
+    grid-area: jeanette;
+  }
+  .card--patrick {
+    grid-area: patrick;
+  }
+  .card--quote-img {
+    background-image: url("/images/bg-pattern-quotation.svg");
+    background-repeat: no-repeat;
+    background-position: 85% 5%;
+  }
+}
+.attribution {
+  margin-top: 5rem;
+  text-align: center;
 }
 
 /*# sourceMappingURL=style.css.map */

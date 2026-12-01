@@ -1,5 +1,21 @@
+@use "../abstracts" as *;
+
 .card-grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 40px;
+  gap: 30px;
+  max-width: 40rem;
+  margin: 0 auto;
+}
+
+@media screen and (min-width: $large-desktop-breakpoint) {
+  .card-grid {
+    margin-top: 5rem;
+    padding: 0 2rem;
+    max-width: 80rem;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-areas:
+      "daniel daniel jonathan kira"
+      "jeanette patrick patrick kira";
+  }
 }
