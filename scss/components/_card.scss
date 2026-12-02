@@ -2,57 +2,37 @@
 .card {
   display: flex;
   flex-direction: column;
-  border-radius: 10px;
+  border-radius: 8px;
   gap: 20px;
   padding: 2rem 3rem 2rem 2rem;
-  box-shadow: 16px 6px 25px -5px $grey-200;
-  &--purple {
+  box-shadow: 25px 25px 20px 10px $grey-200;
+  &--purple-white-txt {
     background-color: $purple-500;
-  }
-
-  &--grey {
-    background-color: $grey-500;
-  }
-
-  &--white {
-    background-color: $white;
-  }
-
-  &--dark-blue {
-    background-color: $dark-blue;
-  }
-
-  &--white-text {
     color: $white;
   }
 
-  &--dark-blue-text {
-    color: $dark-blue;
+  &--grey-white-txt {
+    background-color: $grey-500;
+    color: $white;
   }
 
-  &--grey-text {
-    color: $grey-200;
-  }
-
-  &--dark-grey-text {
+  &--white-dark-grey-txt {
+    background-color: $white;
     color: $grey-500;
   }
 
-  &__graduate-name,
-  &__graduate-verification,
-  &__text {
-    font-weight: 500;
+  &--dark-blue-grey-txt {
+    background-color: $dark-blue;
+    color: $grey-200;
+  }
+
+  &__title {
+    font-weight: 600;
+    font-size: 1.25rem;
+    line-height: 1.2;
   }
 
   &__text {
-    &--bold {
-      font-weight: 600;
-      font-size: 1.25rem;
-      line-height: 1.2;
-    }
-    &--padding {
-      padding-right: 20px;
-    }
     &--fade {
       opacity: 0.8;
     }
@@ -72,7 +52,8 @@
   &__graduate-picture {
     grid-area: image;
     border-radius: 50%;
-    width: 45px;
+    width: 30px;
+    align-self: center;
   }
   &__graduate-name {
     grid-area: name;
@@ -109,7 +90,7 @@
     &--quote-img {
       background-image: url("/images/bg-pattern-quotation.svg");
       background-repeat: no-repeat;
-      background-position: 85% 5%;
+      background-position: 85% 10%;
     }
   }
 }

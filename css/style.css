@@ -9,14 +9,21 @@ img {
 }
 
 body {
+  font-family: "Barlow Semi Condensed", sans-serif;
+  font-weight: 500;
   padding: 4rem 1.5rem;
   background-color: hsl(214, 17%, 92%);
   font-size: 0.813rem;
   line-height: 1.5;
 }
-
-body {
-  font-family: "Barlow Semi Condensed", sans-serif;
+@media screen and (min-width: 1200px) {
+  body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    justify-content: center;
+    align-items: center;
+  }
 }
 
 .sr-only {
@@ -40,7 +47,6 @@ body {
 
 @media screen and (min-width: 1200px) {
   .card-grid {
-    margin-top: 5rem;
     padding: 0 2rem;
     max-width: 80rem;
     grid-template-columns: repeat(4, 1fr);
@@ -50,45 +56,31 @@ body {
 .card {
   display: flex;
   flex-direction: column;
-  border-radius: 10px;
+  border-radius: 8px;
   gap: 20px;
   padding: 2rem 3rem 2rem 2rem;
-  box-shadow: 16px 6px 25px -5px hsl(0, 0%, 81%);
+  box-shadow: 25px 25px 20px 10px hsl(0, 0%, 81%);
 }
-.card--purple {
+.card--purple-white-txt {
   background-color: hsl(263, 55%, 52%);
-}
-.card--grey {
-  background-color: hsl(217, 19%, 35%);
-}
-.card--white {
-  background-color: hsl(0, 0%, 100%);
-}
-.card--dark-blue {
-  background-color: hsl(219, 29%, 14%);
-}
-.card--white-text {
   color: hsl(0, 0%, 100%);
 }
-.card--dark-blue-text {
-  color: hsl(219, 29%, 14%);
+.card--grey-white-txt {
+  background-color: hsl(217, 19%, 35%);
+  color: hsl(0, 0%, 100%);
 }
-.card--grey-text {
-  color: hsl(0, 0%, 81%);
-}
-.card--dark-grey-text {
+.card--white-dark-grey-txt {
+  background-color: hsl(0, 0%, 100%);
   color: hsl(217, 19%, 35%);
 }
-.card__graduate-name, .card__graduate-verification, .card__text {
-  font-weight: 500;
+.card--dark-blue-grey-txt {
+  background-color: hsl(219, 29%, 14%);
+  color: hsl(0, 0%, 81%);
 }
-.card__text--bold {
+.card__title {
   font-weight: 600;
   font-size: 1.25rem;
   line-height: 1.2;
-}
-.card__text--padding {
-  padding-right: 20px;
 }
 .card__text--fade {
   opacity: 0.8;
@@ -102,7 +94,8 @@ body {
 .card__graduate-picture {
   grid-area: image;
   border-radius: 50%;
-  width: 45px;
+  width: 30px;
+  align-self: center;
 }
 .card__graduate-name {
   grid-area: name;
@@ -133,11 +126,11 @@ body {
   .card--quote-img {
     background-image: url("/images/bg-pattern-quotation.svg");
     background-repeat: no-repeat;
-    background-position: 85% 5%;
+    background-position: 85% 10%;
   }
 }
 .attribution {
-  margin-top: 5rem;
+  margin-top: 1rem;
   text-align: center;
 }
 
