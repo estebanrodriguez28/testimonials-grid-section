@@ -14,7 +14,6 @@ This is a solution to the [Testimonials grid section challenge on Frontend Mento
   - [Useful resources](#useful-resources)
   - [AI Collaboration](#ai-collaboration)
 - [Author](#author)
-- [Acknowledgments](#acknowledgments)
 
 **Note: Delete this note and update the table of contents based on what sections you keep.**
 
@@ -42,6 +41,8 @@ This is a solution to the [Testimonials grid section challenge on Frontend Mento
 ### What I learned
 
 On November 28th I predicted the project would take around 5 hours, spread over 2 days with a due date of December 1st. As of today, December 1st, the project took 5 and a half hours.
+
+---
 
 I used grid for the top of the card with the profile image, name, and verification label. Initially I had set a `max-width` to the grid container, then created 2 columns with `fr` to distribute the space. This caused the image's column to be much wider than the design as the image's column was taking up half of the remaining space.
 
@@ -83,14 +84,16 @@ The `auto` keyword allows you to make a column as large as it's content, which w
 }
 ```
 
-You could also use `min-content` which makes the width of a column the smallest possible size. For text, column will wrap the text at every chance so text will be multiple lines. Setting the column to `min-content` for the first column would work to make that column the same size as the image. However in my css reset I set `max-width: 100%` for all images.
+You could also use `min-content` which makes the width of a column the smallest possible size. For text, the column will wrap the text at every chance so the text will be multiple lines. Setting the column to `min-content` for the first column would work to make that column the same size as the image. However in my css reset I set `max-width: 100%` for all images.
 
-Meaning if `min-content` was set for the image, it's column would be 0 because the img size is set with a percentage and the image's smallest possible size is 0. I felt like `max-width: 100%` is a reasonable reset to prevent image's from overflowing their parent container so I went with `auto` for the column instead.
+Meaning if `min-content` was set for the image column, the column would be 0 because the img size is set with a percentage and the image's smallest possible size is 0 (parent container could be 0). I felt like `max-width: 100%` is a reasonable reset to prevent image's from overflowing their parent container so I went with `auto` for the column instead.
 
 > [!NOTE]  
-> Use the `auto` keyword to create columns in css grid that fit their content.
+> Use the `auto` keyword to create columns in css grid that fit their content and can also stretch to take up the extra space. Use the `min-content` keyword to create columns that fit the smallest possible size of the content and cannot stretch.
 
-Initially, I set the class name for positioning the reviews in the grid with numbers `card--review-3` but as I was trying to see which number belonged to which person I saw how there must be a better class name. I asked Claude and suggested to use the person's name for the class that place them in the grid.
+---
+
+Initially, I set the class name for positioning the reviews in the grid with numbers `card--review-3` but as I was trying to see which number belonged to which person I realized I needed better class names. I asked Claude and suggested to use the person's name for the class that place them in the grid.
 
 ```scss
 // scss/layout/_grid.scss
@@ -135,61 +138,74 @@ Initially, I set the class name for positioning the reviews in the grid with num
 By using the person's name for classes, I was more easily able to know which card I was working on.
 
 > [!NOTE]  
-> Create classes that are easily understandable by attatching meaning
+> Create meaningful relevant classnames, like a person's name, to make your job easier
+
+---
+
+Classes in BEM can have more than one modifier class, for the `.card` class there is the modifier class for positioning card in the grid with the person's name `.card--daniel` and another modifier class for changing the `background-color` and `color`. This way, we can split classes based on separate concerns, layout vs color.
 
 ```html
-<h1>Some HTML code I'm proud of</h1>
+<article class="card card--jonathan card--grey-white-txt"></article>
 ```
 
-```css
-.proud-of-this-css {
-  color: papayawhip;
+```scss
+.card {
+  &--grey-white-txt {
+    background-color: $grey-500;
+    color: $white;
+  }
 }
 ```
 
-```js
-const proudOfThisFunc = () => {
-  console.log("🎉");
-};
+---
+
+Initially, I had `<h1>` tags for every person's name in the card but that's not best practice, a page should have just one `<h1>` tag that describes the content. But the design did not have any title, there's just the grid.
+
+What you can do is have an `<h1>` tag then create a class that hides the tag visually while still being able to be picked up by screen readers and give a description of the page.
+
+```html
+<h1 class="sr-only">Grid of cards with reviews for a programming bootcamp</h1>
 ```
 
-If you want more help with writing markdown, we'd recommend checking out [The Markdown Guide](https://www.markdownguide.org/) to learn more.
+---
 
-**Note: Delete this note and the content within this section and replace with your own learnings.**
+For decorative images, you can use `background-image` and `background-position` in css to place the image. Plus putting the image within the media query makes the quotes image only show up on desktop, not mobile like the design.
+
+```scss
+@media screen and (min-width: $large-desktop-breakpoint) {
+  .card {
+    &--quote-img {
+      background-image: url("/testimonials-grid-section/images/bg-pattern-quotation.svg");
+      background-repeat: no-repeat;
+      background-position: 85% 10%;
+    }
+  }
+}
+```
+
+---
+
+The `<blockquote>` tag shows you are quoting from another source, more semantic for the card than the `<p>` tag I had before as we are quoting other people's reviews.
+
+```html
+<blockquote class="card__text">
+  <!-- Review Text -->
+</blockquote>
+```
 
 ### Continued development
 
-Use this section to outline areas that you want to continue focusing on in future projects. These could be concepts you're still not completely comfortable with or techniques you found useful that you want to refine and perfect.
-
-**Note: Delete this note and the content within this section and replace with your own plans for continued development.**
+I want to continue writing better css with BEM, creating more maintainable css with meaningful classnames and to create more regular commits throughout my project.
 
 ### Useful resources
 
-- [Example resource 1](https://www.example.com) - This helped me for XYZ reason. I really liked this pattern and will use it going forward.
-- [Example resource 2](https://www.example.com) - This is an amazing article which helped me finally understand XYZ. I'd recommend it to anyone still learning this concept.
-
-**Note: Delete this note and replace the list above with resources that helped you during the challenge. These could come in handy for anyone viewing your solution or for yourself when you look back on this project in the future.**
+- [Auto Keyword CSS Grid](https://www.joomlashack.com/blog/tutorials/auto-keyword-and-repeat-notation/) - This article helped explained the auto keyword for css grid in a clear way.
+- [Min-content Keyowrd](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/min-content) - This MDN article helped explain the min-content keyword.
 
 ### AI Collaboration
 
-Describe how you used AI tools (if any) during this project. This helps demonstrate your ability to work effectively with AI assistants.
-
-- What tools did you use (e.g., ChatGPT, Claude, GitHub Copilot)?
-- How did you use them (e.g., debugging, generating boilerplate, brainstorming solutions)?
-- What worked well? What didn't?
-
-**Note: Delete this note and the content above if you didn't use AI, or replace with your own experience.**
+I used Claude to review my project and have me suggestions for improvements such as using only h1 tag, better class names for card modifiers (naming based on person's name instead of random numbers), pointing me toward more semantic html such as `<blockquotes>`.
 
 ## Author
 
-- Website - [Add your name here](https://www.your-site.com)
-- Frontend Mentor - [@yourusername](https://www.frontendmentor.io/profile/yourusername)
-- Twitter - [@yourusername](https://www.twitter.com/yourusername)
-
-**Note: Delete this note and add/remove/edit lines above based on what links you'd like to share.**
-
-## Acknowledgments
-
-This is where you can give a hat tip to anyone who helped you out on this project. Perhaps you worked in a team or got some inspiration from someone else's solution. This is the perfect place to give them some credit.
-
-**Note: Delete this note and edit this section's content as necessary. If you completed this challenge by yourself, feel free to delete this section entirely.**
+- Frontend Mentor - [@estebanrodriguez28](https://www.frontendmentor.io/profile/estebanrodriguez28)
