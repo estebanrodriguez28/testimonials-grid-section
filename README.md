@@ -206,6 +206,8 @@ I want to continue writing better css with BEM, creating more maintainable css w
 
 I used Claude to review my project and have me suggestions for improvements such as using only h1 tag, better class names for card modifiers (naming based on person's name instead of random numbers), pointing me toward more semantic html such as `<blockquotes>`.
 
+I also used Claude code to make small isolated changes such as changing all `<p>` tags with the quoted review to `<blockquotes>`. Or taking the colors in the style guide and turing them to scss vairables. Manual and tedious tasks are what I explicitly tell Claude to change in my project.
+
 ## Author
 
 - Frontend Mentor - [@estebanrodriguez28](https://www.frontendmentor.io/profile/estebanrodriguez28)
