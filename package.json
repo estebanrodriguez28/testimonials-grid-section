@@ -17,5 +17,8 @@
   "bugs": {
     "url": "https://github.com/estebanrodriguez28/testimonials-grid-section/issues"
   },
-  "homepage": "https://github.com/estebanrodriguez28/testimonials-grid-section#readme"
+  "homepage": "https://github.com/estebanrodriguez28/testimonials-grid-section#readme",
+  "devDependencies": {
+    "sass": "^1.108.2"
+  }
 }
